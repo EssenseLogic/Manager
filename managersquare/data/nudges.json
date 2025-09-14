@@ -1,0 +1,58 @@
+[
+  {
+    "code": "psych_safety_check",
+    "title": "Psychological Safety Pulse",
+    "category": "Team Health",
+    "description": "Ask: What risk did you take this week? What did we learn?",
+    "reference": "Amy Edmondson \u2014 Psychological Safety"
+  },
+  {
+    "code": "radical_candor_feedback",
+    "title": "Radical Candor Feedback",
+    "category": "Feedback",
+    "description": "Care personally; challenge directly. Share clear ask and next step.",
+    "reference": "Kim Scott \u2014 Radical Candor"
+  },
+  {
+    "code": "daci_decision",
+    "title": "Decide with DACI",
+    "category": "Decision-Making",
+    "description": "Driver, Approver, Contributors, Informed \u2014 publish roles to prevent stalemates.",
+    "reference": "Atlassian Team Playbook"
+  },
+  {
+    "code": "okr_weekly_sync",
+    "title": "Weekly OKR Sync",
+    "category": "Goals",
+    "description": "Update KR progress; surface blockers; adjust plan.",
+    "reference": "Measure What Matters"
+  },
+  {
+    "code": "eisenhower_clean",
+    "title": "Eisenhower Clean-Up",
+    "category": "Focus",
+    "description": "Q1 Do now, Q2 Schedule, Q3 Delegate, Q4 Delete.",
+    "reference": "Eisenhower Matrix"
+  },
+  {
+    "code": "one_on_one_flow",
+    "title": "1:1 Flow: Listen \u2192 Coach \u2192 Commit",
+    "category": "1:1",
+    "description": "Report\u2019s agenda first; wins; blockers; growth; close with commitments.",
+    "reference": "Manager\u2019s Path + Oxygen"
+  },
+  {
+    "code": "meeting_cost_check",
+    "title": "Meeting Cost Check",
+    "category": "Meetings",
+    "description": "Estimate cost; if high and outcome unclear \u2192 make it async or shrink invites.",
+    "reference": "Modern meeting hygiene"
+  },
+  {
+    "code": "leverage_weekly",
+    "title": "Leverage Weekly Review",
+    "category": "Leverage",
+    "description": "Identify 3 leverage plays (automation, docs, training); stop/ delegate; improve one system.",
+    "reference": "High Output Management"
+  }
+]
