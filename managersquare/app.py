@@ -18,6 +18,17 @@ else:
 # -----------------------------------------------------
 
 class Repo:
+    def __init__(self):
+        """Initialize repository with enhanced management features."""
+        from .core.hierarchy import HierarchyManager
+        from .core.manager_development import ManagerDevelopmentManager
+        from .core.cross_level_management import CrossLevelManager
+        
+        # Initialize enhanced management systems
+        self.hierarchy_manager = HierarchyManager(storage)
+        self.development_manager = ManagerDevelopmentManager(storage, self.hierarchy_manager)
+        self.cross_level_manager = CrossLevelManager(storage, self.hierarchy_manager)
+    
     # counts
     def count_tasks(self, quadrant=None):
         if quadrant:
@@ -187,6 +198,144 @@ class Repo:
         md = f"# Manager README — {manager_name}\n\n" + content
         path = storage.export_markdown(f"manager_readme_{manager_name.replace(' ','_')}.md", md)
         return path
+
+    # Enhanced Management Features
+    
+    # Hierarchy Management
+    def add_manager_to_hierarchy(self, member_id: int, manager_id: Optional[int], level: int) -> bool:
+        """Add a manager to the organizational hierarchy."""
+        from .core.hierarchy import ManagementLevel
+        return self.hierarchy_manager.add_manager(member_id, manager_id, ManagementLevel(level))
+    
+    def get_organizational_chart(self, root_id: Optional[int] = None) -> Dict:
+        """Get the complete organizational chart."""
+        return self.hierarchy_manager.get_org_chart(root_id)
+    
+    def get_management_chain(self, member_id: int) -> List[Dict]:
+        """Get the complete management chain for a member."""
+        return self.hierarchy_manager.get_management_chain(member_id)
+    
+    def get_team_recursive(self, manager_id: int) -> List[int]:
+        """Get all team members under a manager (recursive, all levels)."""
+        return self.hierarchy_manager.get_team_recursive(manager_id)
+    
+    def calculate_management_metrics(self, manager_id: int) -> Dict:
+        """Calculate comprehensive management metrics for a manager."""
+        metrics = self.hierarchy_manager.calculate_management_metrics(manager_id)
+        return {
+            'manager_id': metrics.manager_id,
+            'level': metrics.level.name,
+            'span_of_control': metrics.span_of_control,
+            'team_size_total': metrics.team_size_total,
+            'management_effectiveness_score': metrics.management_effectiveness_score,
+            'delegation_ratio': metrics.delegation_ratio,
+            'team_productivity_score': metrics.team_productivity_score,
+            'manager_burnout_risk': metrics.manager_burnout_risk,
+            'development_needs': metrics.development_needs
+        }
+    
+    # Manager Development
+    def create_manager_assessment(self, manager_id: int, assessor_id: int, 
+                                 skills: Dict[str, float], strengths: List[str],
+                                 improvement_areas: List[str], overall_rating: float,
+                                 comments: str = "") -> int:
+        """Create a manager skill assessment."""
+        from .core.manager_development import DevelopmentArea
+        
+        # Convert string keys to DevelopmentArea enums
+        skills_enum = {DevelopmentArea(skill): rating for skill, rating in skills.items()}
+        strengths_enum = [DevelopmentArea(area) for area in strengths]
+        improvement_areas_enum = [DevelopmentArea(area) for area in improvement_areas]
+        
+        return self.development_manager.create_manager_assessment(
+            manager_id, assessor_id, skills_enum, strengths_enum, 
+            improvement_areas_enum, overall_rating, comments
+        )
+    
+    def get_manager_development_summary(self, manager_id: int) -> Dict:
+        """Get comprehensive development summary for a manager."""
+        return self.development_manager.get_manager_development_summary(manager_id)
+    
+    def create_development_goal(self, manager_id: int, area: str, current_level: float,
+                               target_level: float, description: str, activities: List[str],
+                               success_criteria: List[str], mentor_id: Optional[int],
+                               start_date: str, target_date: str) -> int:
+        """Create a development goal for a manager."""
+        from .core.manager_development import DevelopmentArea
+        return self.development_manager.create_development_goal(
+            manager_id, DevelopmentArea(area), current_level, target_level,
+            description, activities, success_criteria, mentor_id, start_date, target_date
+        )
+    
+    def get_development_goals(self, manager_id: int, status: Optional[str] = None) -> List[Dict]:
+        """Get development goals for a manager."""
+        from .core.manager_development import DevelopmentStatus
+        status_enum = DevelopmentStatus(status) if status else None
+        
+        goals = self.development_manager.get_development_goals(manager_id, status_enum)
+        return [{
+            'id': goal.id,
+            'manager_id': goal.manager_id,
+            'area': goal.area.value,
+            'current_level': goal.current_level,
+            'target_level': goal.target_level,
+            'description': goal.description,
+            'activities': goal.activities,
+            'success_criteria': goal.success_criteria,
+            'mentor_id': goal.mentor_id,
+            'start_date': goal.start_date,
+            'target_date': goal.target_date,
+            'status': goal.status.value
+        } for goal in goals]
+    
+    # Cross-Level Management
+    def create_cascading_okr(self, parent_okr_id: int, child_okr_id: int,
+                           cascading_type: str, alignment_strength: float,
+                           created_by: int) -> int:
+        """Create a cascading OKR relationship."""
+        from .core.cross_level_management import CascadingType
+        return self.cross_level_manager.create_cascading_okr(
+            parent_okr_id, child_okr_id, CascadingType(cascading_type), 
+            alignment_strength, created_by
+        )
+    
+    def get_okr_hierarchy(self, root_okr_id: int) -> Dict:
+        """Get the complete OKR hierarchy starting from a root OKR."""
+        return self.cross_level_manager.get_okr_hierarchy(root_okr_id)
+    
+    def generate_organizational_report(self, report_type: str, generated_by: int,
+                                     scope: str, level_filter: Optional[int] = None) -> int:
+        """Generate an organizational-wide report."""
+        return self.cross_level_manager.generate_organizational_report(
+            report_type, generated_by, scope, level_filter
+        )
+    
+    def create_cross_level_delegation(self, from_manager_id: int, to_manager_id: int,
+                                    delegation_type: str, authority_level: str,
+                                    scope: List[str], conditions: List[str],
+                                    start_date: str, end_date: Optional[str] = None,
+                                    notes: str = "") -> int:
+        """Create a cross-level delegation."""
+        return self.cross_level_manager.create_cross_level_delegation(
+            from_manager_id, to_manager_id, delegation_type, authority_level,
+            scope, conditions, start_date, end_date, notes
+        )
+    
+    def get_active_delegations(self, manager_id: int, direction: str = "both") -> List[Dict]:
+        """Get active delegations for a manager."""
+        delegations = self.cross_level_manager.get_active_delegations(manager_id, direction)
+        return [{
+            'id': del_.id,
+            'from_manager_id': del_.from_manager_id,
+            'to_manager_id': del_.to_manager_id,
+            'delegation_type': del_.delegation_type,
+            'authority_level': del_.authority_level,
+            'scope': del_.scope,
+            'conditions': del_.conditions,
+            'start_date': del_.start_date,
+            'end_date': del_.end_date,
+            'status': del_.status
+        } for del_ in delegations]
 
 def _seed_nudges():
     import pkgutil
